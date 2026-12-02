@@ -1,0 +1,11 @@
+"comparison","metric","diff","lo","hi","significant"
+"random - keyword","hit3",-0.6875,-0.84375,-0.53125,TRUE
+"random - keyword","rr",-0.621468895687646,-0.753496921914891,-0.467227421016484,TRUE
+"tfidf - keyword","hit3",0,0,0,FALSE
+"tfidf - keyword","rr",0,-0.046875,0.046875,FALSE
+"bm25 - keyword","hit3",0,0,0,FALSE
+"bm25 - keyword","rr",-0.015625,-0.078125,0.03125,FALSE
+"lsa - keyword","hit3",-0.03125,-0.09375,0,FALSE
+"lsa - keyword","rr",0.00226856476856477,-0.072418597027972,0.065248878725441,FALSE
+"hybrid - keyword","hit3",0,0,0,FALSE
+"hybrid - keyword","rr",0.0100810647685648,-0.050051510989011,0.0673084077380952,FALSE

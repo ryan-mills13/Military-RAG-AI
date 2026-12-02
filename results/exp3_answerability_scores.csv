@@ -1,0 +1,41 @@
+"question","type","best_cosine","coverage"
+"How often do cadets complete physical training?","keyword",0.473179601800454,0.8
+"What events are in the physical fitness assessment?","keyword",0.694639054155533,0.75
+"What are the uniform standards for boots and name tapes?","keyword",0.506972768742645,1
+"What are the hair grooming standards?","keyword",0.425892726613796,1
+"When are dormitory rooms inspected?","keyword",0.414951749943534,1
+"Who initiates the salute?","keyword",0.531449883310979,1
+"When do accountability formations occur?","keyword",0.606543966702396,1
+"When do weekend passes end?","keyword",0.669090050832475,1
+"Can cadets under twenty-one consume alcohol?","keyword",0.609512874074804,0.857142857142857
+"What does the honor code say?","keyword",0.469329144053207,0.666666666666667
+"What are the responsibilities of cadet leaders?","keyword",0.47953401416198,1
+"What protection is required on the flight line?","keyword",0.523165245929268,0.75
+"How often do aircraft receive periodic inspections?","keyword",0.609494283616196,0.8
+"What happens on academic probation?","keyword",0.698261553532065,0.666666666666667
+"What happens if a cadet fails the fitness assessment?","keyword",0.611170536326005,0.8
+"How are honor violations reported?","keyword",0.478692176373519,1
+"What time do the daily exercise sessions start?","paraphrase",0.25077722644499,0.2
+"How do I make up a missed workout?","paraphrase",0.354652554772814,1
+"Is a beard allowed?","paraphrase",0,0
+"How should my nails look?","paraphrase",0,0
+"Do I wear my hat inside buildings?","paraphrase",0.179591149217556,0.25
+"What does my bed need to look like for the weekend check?","paraphrase",0.351199117824091,0.166666666666667
+"Do I salute an officer inside a building?","paraphrase",0.531449883310979,0.5
+"Who counts heads before dinner?","paraphrase",0.323613108828125,0.25
+"Can I drink beer in my room if I am 22?","paraphrase",0.349614540529773,0.2
+"What should I do if I see a classmate cheating on a test?","paraphrase",0.221243880245667,0.2
+"What are the duties of someone in charge of other students?","paraphrase",0,0
+"Do I need earplugs near the jets?","paraphrase",0,0
+"How frequently are planes checked by mechanics?","paraphrase",0,0
+"What happens if my GPA drops too low?","paraphrase",0,0
+"How long do I have to retake a failed run test?","paraphrase",0.230182206257525,0.4
+"Who do I tell when I leave campus for the weekend?","paraphrase",0.468265490432121,0.5
+"What is the approved tire pressure for the aircraft?","unanswerable",0.455754393513582,0.25
+"How much is the monthly cadet stipend?","unanswerable",0.303168976043743,0.25
+"What time does the dining hall serve breakfast on Sunday?","unanswerable",0.165556851840098,0.166666666666667
+"Who is the current superintendent?","unanswerable",0,0
+"What is the policy on owning a pet?","unanswerable",0.170793523256467,0.333333333333333
+"How do I request a parking permit?","unanswerable",0,0
+"What are the library hours during finals?","unanswerable",0.154003336993792,0.25
+"How many credit hours are required to graduate?","unanswerable",0.154003336993792,0.2

@@ -1,0 +1,13 @@
+"method","type","hit1","hit3","mrr"
+"bm25","keyword",1,1,1
+"hybrid","keyword",1,1,1
+"keyword","keyword",0.9375,1,0.96875
+"lsa","keyword",1,1,1
+"random","keyword",0,0.125,0.156075521700522
+"tfidf","keyword",1,1,1
+"bm25","paraphrase",0.4375,0.625,0.53125
+"hybrid","paraphrase",0.4375,0.625,0.58266212953713
+"keyword","paraphrase",0.5625,0.625,0.59375
+"lsa","paraphrase",0.4375,0.5625,0.56703712953713
+"random","paraphrase",0,0.125,0.163486686924187
+"tfidf","paraphrase",0.5,0.625,0.5625
