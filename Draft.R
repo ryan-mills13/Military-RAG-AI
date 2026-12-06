@@ -42,6 +42,28 @@
 #     and (if Ollama is running) answer-quality checks + base LLM vs RAG.
 #   * 17 automated unit tests (up from 2). All results saved to /results.
 #
+#  CHANGES AFTER INSTRUCTOR FEEDBACK (Dec 5)
+#  -----------------------------------------
+#   * ask_rag() now reports HOW each answer was made (Ollama-generated,
+#     extractive, or fallback) so the demo shows real generation.
+#   * Experiment 8 rebuilt: on held-out questions it scores factual
+#     correctness, groundedness, citation accuracy and abstention for
+#     four conditions: LLM-only (no documents), extractive, RAG, and the
+#     full system, with a paired test of RAG vs LLM-only.
+#   * Experiment 9: 24 HELD-OUT questions, never used for tuning, test the
+#     frozen final configuration.
+#   * Experiment 3 now separates "passed the threshold" from "passed AND
+#     retrieved the right passage", and reports end-to-end success.
+#   * Experiment 7b + automatic interpretation of Experiments 6-7 on the
+#     real PDF (results/exp6_7_interpretation.txt).
+#   * Experiment 10: every held-out error is traced to the threshold,
+#     retrieval or generation.
+#   * 6 end-to-end tests (Section 14b): generation, citations, abstention,
+#     filtering, fallback, and a live Ollama check (SKIPPED if off).
+#   * Dense embeddings are labeled VERIFIED or UNVERIFIED on each run.
+#   * results/RESULTS_SUMMARY.md is rebuilt from the saved CSVs, so the
+#     reported numbers always match the files.
+#
 #  HOW TO RUN
 #  ----------
 #   1. Put your PDFs in a folder called "Documents" next to this script.
@@ -634,13 +656,81 @@ extractive_answer <- function(question, hits, idx, n_sent = 3) {
 }
 
 # llm_answer(): the RAG answer from Ollama using the grounding rules.
-llm_answer <- function(question, hits) {
-  ollama_generate(build_prompt(question, hits), system = GROUNDING_RULES)
+# `generator` defaults to the real Ollama call. The end-to-end tests
+# (Section 14b) pass a stand-in function here so the whole pipeline can
+# be tested even when Ollama is not running.
+llm_answer <- function(question, hits, generator = ollama_generate) {
+  generator(build_prompt(question, hits), system = GROUNDING_RULES)
 }
 
 # base_llm_answer(): the same model with NO documents ("closed book").
-# Used to show what RAG adds.
-base_llm_answer <- function(question) ollama_generate(question)
+# Used to show what RAG adds (Experiment 8, LLM-only condition).
+base_llm_answer <- function(question, generator = ollama_generate) {
+  generator(question, system = NULL)
+}
+
+
+# --------------------------------------------------------------------------
+# SECTION 9b. CHECKING GENERATED ANSWERS  (added after instructor feedback)
+# Retrieval and generation are scored separately (Lesson 35, slide 31).
+# These helpers score an answer for:
+#   abstention   - did it say "not found"?
+#   citations    - which ids did it cite, and were they really retrieved?
+#   correctness  - does it contain the key fact from the answer key?
+#   groundedness - is each sentence supported by the retrieved passages?
+# --------------------------------------------------------------------------
+
+# is_abstention(): TRUE if the answer declines to answer.
+# (Covers our exact NOT_FOUND sentence and common ways an LLM says it.)
+is_abstention <- function(answer) {
+  grepl(paste("do not answer this question", "do not contain", "does not contain",
+              "not (mentioned|specified|provided|stated|included)",
+              "(don't|do not|cannot|can't) (know|find|determine)",
+              "no information", sep = "|"), answer, ignore.case = TRUE)
+}
+
+# parse_citations(): pulls ids out of [brackets], e.g. "[PT-01]" or
+# "[AFCWI-p3-c1, AFCWI-p4-c2]".
+parse_citations <- function(answer) {
+  inside <- regmatches(answer, gregexpr("\\[([^]]+)\\]", answer))[[1]]
+  ids <- trimws(unlist(strsplit(gsub("^\\[|\\]$", "", inside), "[,;]")))
+  unique(ids[nzchar(ids)])
+}
+
+# check_citations(): are all cited ids among the retrieved chunks, and is
+# the correct passage among them?
+check_citations <- function(answer, hits, relevant = character(0)) {
+  cited <- parse_citations(answer)
+  list(n_cited   = length(cited),
+       all_valid = length(cited) > 0 && all(cited %in% hits$chunk_id),
+       fabricated = any(!cited %in% hits$chunk_id),
+       cites_correct = length(relevant) > 0 && any(relevant %in% cited))
+}
+
+# is_correct(): does the answer contain the key fact? Each benchmark
+# question has an answer key (a pattern such as "2200" or "hospital
+# corners"). For unanswerable questions, the only correct answer is to abstain.
+is_correct <- function(answer, key, answerable) {
+  if (!answerable) return(is_abstention(answer))
+  !is_abstention(answer) && grepl(key, answer, ignore.case = TRUE, perl = TRUE)
+}
+
+# groundedness(): share of the answer's sentences whose content words
+# mostly (>= 60%) appear in the retrieved passages. A sentence the
+# passages do not support is a sign of hallucination.
+groundedness <- function(answer, hits, min_support = 0.6) {
+  if (is_abstention(answer)) return(NA_real_)
+  text <- gsub("\\[[^]]+\\]", " ", answer)                  # drop citation tags
+  sents <- split_sentences(text)
+  source_words <- unique(clean_words(paste(hits$text, collapse = " ")))
+  ok <- vapply(sents, function(s) {
+    w <- unique(clean_words(s))
+    if (length(w) < 3) return(NA)                            # skip tiny fragments
+    mean(w %in% source_words) >= min_support
+  }, logical(1))
+  if (all(is.na(ok))) return(NA_real_)
+  mean(ok, na.rm = TRUE)
+}
 
 
 # --------------------------------------------------------------------------
@@ -649,7 +739,8 @@ base_llm_answer <- function(question) ollama_generate(question)
 # extractive) -> print the answer AND the sources so a person can verify.
 # --------------------------------------------------------------------------
 ask_rag <- function(question, idx = INDEX, method = CONFIG$default_method,
-                    k = CONFIG$top_k, use_llm = OLLAMA$llm) {
+                    k = CONFIG$top_k, use_llm = OLLAMA$llm,
+                    generator = ollama_generate) {
   cat("\n==================================================\n")
   cat("QUESTION:", question, "\n")
   cat("Method:", method, "| top-k:", k, "| role:", CONFIG$user_role, "\n")
@@ -661,18 +752,25 @@ ask_rag <- function(question, idx = INDEX, method = CONFIG$default_method,
     cat("\nANSWER:\n", NOT_FOUND, "\n")
     cat(sprintf("(Best match cosine %.3f is below the %.2f threshold, so the system abstains.)\n",
                 sig[["best_cosine"]], CONFIG$min_score))
-    return(invisible(list(answer = NOT_FOUND, hits = hits, abstained = TRUE)))
+    return(invisible(list(answer = NOT_FOUND, hits = hits, abstained = TRUE, mode = "abstain")))
   }
   
+  # mode records HOW the answer was made, so the demo and tests can show
+  # that the LLM generated it rather than the extractive fallback.
+  mode <- if (use_llm) "llm" else "extractive"
   answer <- if (use_llm) {
-    tryCatch(llm_answer(question, hits),
+    tryCatch(llm_answer(question, hits, generator),
              error = function(e) {
                cat("(LLM error:", conditionMessage(e), "- using extractive answer)\n")
+               mode <<- "fallback"
                extractive_answer(question, hits, idx)
              })
   } else extractive_answer(question, hits, idx)
   
-  cat("\nANSWER", if (use_llm) "(Ollama, grounded):" else "(extractive):", "\n", answer, "\n")
+  label <- switch(mode, llm = paste0("(generated by Ollama ", CONFIG$llm_model, "):"),
+                  extractive = "(extractive, Ollama off):",
+                  fallback = "(extractive FALLBACK after an LLM error):")
+  cat("\nANSWER", label, "\n", answer, "\n")
   cat("\nPrompt size: ~", estimate_tokens(build_prompt(question, hits)), "tokens\n")
   cat("\nSOURCES:\n")
   for (i in seq_len(nrow(hits))) {
@@ -681,7 +779,7 @@ ask_rag <- function(question, idx = INDEX, method = CONFIG$default_method,
                 hits$version[i], hits$status[i], hits$score[i],
                 substr(hits$text[i], 1, 300)))
   }
-  invisible(list(answer = answer, hits = hits, abstained = FALSE))
+  invisible(list(answer = answer, hits = hits, abstained = FALSE, mode = mode))
 }
 
 
@@ -868,7 +966,120 @@ make_benchmark_queries <- function() {
     c("How many credit hours are required to graduate?", "", "unanswerable")
   ), stringsAsFactors = FALSE)
   names(q) <- c("question", "relevant", "type")
+  # Answer key: the fact a correct answer must contain (case-insensitive
+  # pattern), in the same order as the questions above. Used to score
+  # FACTUAL CORRECTNESS of generated answers (Experiment 8).
+  q$answer_key <- c(
+    "five|0600", "push-?ups|sit-?ups|1\\.5", "polish|visible", "collar|ears",
+    "saturday", "junior", "morning classes|evening meal", "2200",
+    "may not|not (allowed|permitted)|cannot|prohibit", "lie|steal|cheat",
+    "training|welfare|discipline", "hearing", "two hundred|200",
+    "study hours|advisor", "remedial|retest|thirty|30 days",
+    "honor representative|twenty-four|24 hours",
+    "0600", "element leader|forty-eight|48 hours", "not authorized|waiver",
+    "trimmed|fingertip", "removed indoors|remove|not worn indoors|under arms",
+    "hospital corners", "not rendered indoors|reporting", "element leader",
+    "never permitted|not (allowed|permitted)|regardless of age",
+    "report|honor representative", "training|welfare|discipline|mentor",
+    "hearing protection", "preflight|two hundred|200", "2\\.0|probation",
+    "thirty|30 days", "sign(ing)? out|squadron log",
+    rep("", 8))
   q
+}
+
+# --------------------------------------------------------------------------
+# SECTION 12b. HELD-OUT QUESTIONS  (added after instructor feedback)
+# Every setting above (chunk size, stemming, stop words, k = 3, the 0.20
+# threshold) was chosen while looking at the 40 benchmark questions. To
+# get an honest estimate, these 24 NEW questions were written afterward
+# and are used ONLY to evaluate the final configuration. Nothing is tuned
+# on them. They ask about the same 14 passages with different wording,
+# and the unanswerable ones are harder (they sound close to real topics).
+# --------------------------------------------------------------------------
+make_heldout_queries <- function() {
+  q <- data.frame(rbind(
+    c("What exercises are part of the morning physical training sessions?", "PT-01", "keyword", "running|calisthenics|strength"),
+    c("How long is the run on the physical fitness assessment?", "PFA-02", "keyword", "1\\.5"),
+    c("What must be clearly visible on the uniform?", "UNI-03", "keyword", "name tape"),
+    c("Can fingernails extend past the fingertip?", "GRM-04", "keyword", "may not|not extend|trimmed|no\\b"),
+    c("Who inspects the dormitory rooms?", "ROOM-05", "keyword", "squadron staff"),
+    c("How long should the salute be held?", "SAL-06", "keyword", "returned"),
+    c("Who receives the totals from accountability formations?", "ACC-07", "keyword", "squadron|flight commander"),
+    c("Can cadets on probation take weekend passes?", "LEAVE-08", "keyword", "not eligible|ineligible|cannot|not allowed"),
+    c("Is it okay to keep a bottle of wine in my dorm if I'm over 21?", "ALC-09", "paraphrase", "never|not permitted|regardless"),
+    c("Who do I go to if I catch someone stealing?", "HON-10", "paraphrase", "honor representative|report"),
+    c("What should squad leaders do for the people under them?", "LDR-11", "paraphrase", "training|welfare|discipline|mentor"),
+    c("What do I need to take off before walking up to a jet?", "FLT-12", "paraphrase", "loose items"),
+    c("When does the crew walk the runway looking for debris?", "FLT-12", "paraphrase", "start of each flying day|each flying day|start of the flying day"),
+    c("Where are problems with a plane written down?", "MNT-13", "paraphrase", "aircraft forms|forms"),
+    c("What happens to someone whose grades fall under a C average?", "ACAD-14", "paraphrase", "probation|study hours|advisor"),
+    c("What's the deadline to get back from a weekend away?", "LEAVE-08", "paraphrase", "2200|10 ?pm"),
+    c("How many days of leave do cadets get over winter break?", "", "unanswerable", ""),
+    c("What is the punishment for missing a formation?", "", "unanswerable", ""),
+    c("What color is the dress uniform jacket?", "", "unanswerable", ""),
+    c("When is graduation week?", "", "unanswerable", ""),
+    c("How do I apply for a facial hair waiver?", "", "unanswerable", ""),
+    c("What is the maximum speed limit on base?", "", "unanswerable", ""),
+    c("Who is the squadron commander this semester?", "", "unanswerable", ""),
+    c("How much does a replacement ID card cost?", "", "unanswerable", "")
+  ), stringsAsFactors = FALSE)
+  names(q) <- c("question", "relevant", "type", "answer_key")
+  q
+}
+
+# --------------------------------------------------------------------------
+# SECTION 12c. END-TO-END OUTCOMES AND FAILURE CASES  (added after feedback)
+# "Passing the threshold" is NOT the same as answering correctly, so every
+# question gets one outcome for the FINAL configuration (hybrid, k = 3,
+# threshold 0.20):
+#   correct_retrieval  - answerable, passed the gate, right passage in top 3
+#   retrieval_miss     - answerable, passed the gate, right passage NOT in top 3
+#   false_abstain      - answerable, but the gate said "not found"
+#   correct_abstain    - unanswerable, gate said "not found"
+#   false_accept       - unanswerable, but the gate let it through
+# With generated answers, a retrieval success can still fail at generation,
+# so classify_failure() labels where each error came from.
+# --------------------------------------------------------------------------
+end_to_end_outcomes <- function(queries, idx, method = CONFIG$default_method,
+                                k = CONFIG$top_k, threshold = CONFIG$min_score) {
+  do.call(rbind, lapply(seq_len(nrow(queries)), function(i) {
+    qn   <- queries$question[i]
+    ans  <- queries$type[i] != "unanswerable"
+    sig  <- answerability(qn, idx)
+    pass <- sig[["best_cosine"]] >= threshold
+    hits <- retrieve(qn, idx, method, k)
+    got  <- ans && any(strsplit(queries$relevant[i], ";")[[1]] %in% hits$chunk_id)
+    outcome <- if (ans) {
+      if (!pass) "false_abstain" else if (got) "correct_retrieval" else "retrieval_miss"
+    } else if (pass) "false_accept" else "correct_abstain"
+    data.frame(question = qn, type = queries$type[i], best_cosine = round(sig[["best_cosine"]], 3),
+               passed_gate = pass, right_passage_in_top_k = got, outcome = outcome,
+               stringsAsFactors = FALSE)
+  }))
+}
+
+# outcome_summary(): the share of questions in each outcome, plus the
+# end-to-end success rate = (correct_retrieval + correct_abstain) / all.
+outcome_summary <- function(o, label) {
+  lv <- c("correct_retrieval", "retrieval_miss", "false_abstain", "correct_abstain", "false_accept")
+  counts <- table(factor(o$outcome, levels = lv))
+  data.frame(question_set = label, n = nrow(o), t(as.matrix(counts)),
+             end_to_end_success = round(mean(o$outcome %in% c("correct_retrieval", "correct_abstain")), 3),
+             check.names = FALSE, row.names = NULL)
+}
+
+# classify_failure(): for one generated answer, where did it go wrong?
+#   threshold  - the gate wrongly abstained or wrongly let it through
+#   retrieval  - the right passage was not retrieved
+#   generation - right passage retrieved, but the answer was wrong,
+#                abstained anyway, or cited an id that was never retrieved
+classify_failure <- function(outcome, correct, fabricated) {
+  if (outcome == "false_abstain") return("threshold")
+  if (outcome == "false_accept") return(if (correct) "ok (gate missed it, LLM abstained)" else "threshold")
+  if (outcome == "correct_abstain") return("ok")
+  if (outcome == "retrieval_miss") return(if (correct) "ok (answered from other passages)" else "retrieval")
+  if (!correct || fabricated) return("generation")
+  "ok"
 }
 
 
@@ -996,6 +1207,81 @@ run_tests <- function() {
 }
 
 
+# --------------------------------------------------------------------------
+# SECTION 14b. END-TO-END TESTS  (added after instructor feedback)
+# The unit tests check pieces. These run the WHOLE ask_rag() pipeline and
+# check generation, citations, abstention, document filtering and the
+# fallback. E1-E5 use a stand-in generator (a small function that acts
+# like the LLM), so they run anywhere. E6 calls the real Ollama model and
+# is marked SKIPPED, not passed, when Ollama is not running.
+# --------------------------------------------------------------------------
+run_e2e_tests <- function(idx_public, idx_staff, ollama_ok) {
+  cat("\nRUNNING END-TO-END TESTS\n")
+  res <- data.frame(test = character(), status = character(), stringsAsFactors = FALSE)
+  record <- function(name, cond) {
+    st <- if (isTRUE(cond)) "PASS" else "FAIL"
+    cat(sprintf("  [%s] %s\n", st, name))
+    res[nrow(res) + 1, ] <<- c(name, st)
+  }
+  quiet <- function(expr) { out <- NULL; capture.output(out <- expr); out }
+  
+  calls <- 0
+  # Stand-in LLM: answers with the text of the top-ranked document and
+  # cites that document's id, the way a well-behaved model should.
+  fake_llm <- function(prompt, system = NULL) {
+    calls <<- calls + 1
+    id  <- sub('(?s).*?<document id="([^"]+)".*', "\\1", prompt, perl = TRUE)
+    txt <- sub('(?s).*?<document [^>]*>\\n([^\\n]*).*', "\\1", prompt, perl = TRUE)
+    paste0(txt, " [", id, "]")
+  }
+  broken_llm <- function(prompt, system = NULL) stop("connection refused")
+  liar_llm   <- function(prompt, system = NULL) "Passes end at 1800. [MADE-UP-99]"
+  
+  # E1 generation: the pipeline sends retrieved passages to the generator
+  # and returns its answer, labeled as LLM-generated.
+  r1 <- quiet(ask_rag("When do weekend passes end?", idx_public, use_llm = TRUE, generator = fake_llm))
+  record("E1 generation: answer comes from the generator (mode = llm) and contains the key fact",
+         r1$mode == "llm" && grepl("2200", r1$answer))
+  # E2 citations: the cited id is one of the retrieved chunks, and a made-up id is caught.
+  c_ok  <- check_citations(r1$answer, r1$hits, "LEAVE-08")
+  r2 <- quiet(ask_rag("When do weekend passes end?", idx_public, use_llm = TRUE, generator = liar_llm))
+  c_bad <- check_citations(r2$answer, r2$hits, "LEAVE-08")
+  record("E2 citations: real citation validated; fabricated id [MADE-UP-99] flagged",
+         c_ok$all_valid && c_ok$cites_correct && c_bad$fabricated)
+  # E3 abstention: an unanswerable question returns NOT_FOUND and never calls the LLM.
+  calls <- 0
+  r3 <- quiet(ask_rag("How do I request a parking permit?", idx_public, use_llm = TRUE, generator = fake_llm))
+  record("E3 abstention: unanswerable question -> 'not found', generator never called",
+         r3$abstained && identical(r3$answer, NOT_FOUND) && calls == 0)
+  # E4 filtering: the public index never returns obsolete or staff-only text;
+  # the staff index can see the staff roster.
+  q4 <- "How many cadets are on night charge-of-quarters duty?"
+  h_pub <- retrieve(q4, idx_public, "hybrid", 5)
+  h_stf <- retrieve(q4, idx_staff, "hybrid", 5)
+  record("E4 filtering: public sees no obsolete/staff chunks; staff role can see STAFF-15",
+         all(h_pub$status == "current" & h_pub$access == "public") && "STAFF-15" %in% h_stf$chunk_id &&
+           !any(grepl("OLD", idx_public$chunks$chunk_id)))
+  # E5 fallback: if the LLM call fails, the user still gets a cited extractive answer.
+  r5 <- quiet(ask_rag("When do weekend passes end?", idx_public, use_llm = TRUE, generator = broken_llm))
+  record("E5 fallback: LLM error -> extractive answer with a valid citation (mode = fallback)",
+         r5$mode == "fallback" && check_citations(r5$answer, r5$hits)$all_valid)
+  # E6 live Ollama: the real model generates a grounded, cited answer.
+  if (ollama_ok) {
+    r6 <- quiet(ask_rag("When do weekend passes end?", idx_public, use_llm = TRUE))
+    c6 <- check_citations(r6$answer, r6$hits, "LEAVE-08")
+    record("E6 live Ollama: real model answer is generated (not fallback), cites a retrieved id",
+           r6$mode == "llm" && nchar(r6$answer) > 0 && c6$n_cited > 0 && !c6$fabricated)
+    cat("      live answer:", substr(gsub("\\s+", " ", r6$answer), 1, 160), "\n")
+  } else {
+    cat("  [SKIPPED] E6 live Ollama: Ollama is not running, so real generation is UNVERIFIED on this run\n")
+    res[nrow(res) + 1, ] <- c("E6 live Ollama", "SKIPPED")
+  }
+  cat(sprintf("\n%d passed, %d failed, %d skipped\n", sum(res$status == "PASS"),
+              sum(res$status == "FAIL"), sum(res$status == "SKIPPED")))
+  res
+}
+
+
 # ==========================================================================
 #                        MAIN PROGRAM STARTS HERE
 # ==========================================================================
@@ -1027,6 +1313,20 @@ BENCH_CHUNKS <- permitted_chunks(BENCH_ALL)
 BENCH_QUERIES <- make_benchmark_queries()
 BENCH_INDEX  <- build_index(BENCH_CHUNKS, use_dense = OLLAMA$embed)
 if (!exists("INDEX")) INDEX <- BENCH_INDEX         # demo falls back to the benchmark
+HELDOUT_QUERIES <- make_heldout_queries()
+
+# Dense embeddings are only evaluated when Ollama's embedding model runs.
+# This line is written to the results so the report states it honestly.
+DENSE_STATUS <- if (OLLAMA$embed) {
+  paste0("VERIFIED on this run: ", CONFIG$embed_model, " embeddings were built and evaluated (method 'dense'; hybrid uses them).")
+} else {
+  "UNVERIFIED on this run: Ollama embeddings were not available, so 'dense' was not evaluated and hybrid used LSA instead."
+}
+cat("\nDense embeddings:", DENSE_STATUS, "\n")
+
+# End-to-end tests run on every Source, before the experiments.
+E2E <- run_e2e_tests(BENCH_INDEX, build_index(permitted_chunks(BENCH_ALL, "staff")), OLLAMA$llm)
+if (any(E2E$status == "FAIL")) stop("An end-to-end test failed.")
 
 
 if (CONFIG$run_experiments) {
@@ -1078,12 +1378,21 @@ if (CONFIG$run_experiments) {
   cat(sprintf("AUC best_cosine = %.3f | AUC coverage = %.3f\n",
               auc(e3_scores$best_cosine[is_ans], e3_scores$best_cosine[!is_ans]),
               auc(e3_scores$coverage[is_ans],    e3_scores$coverage[!is_ans])))
+  # CLARIFIED METRICS (instructor feedback): passing the gate only means the
+  # system TRIES to answer. "accepted_and_right_passage" also requires the
+  # correct passage to be in the top 3, which is what a correct answer needs.
+  right_top3 <- vapply(seq_len(nrow(BENCH_QUERIES)), function(i) {
+    is_ans[i] && BENCH_QUERIES$relevant[i] %in%
+      retrieve(BENCH_QUERIES$question[i], BENCH_INDEX, CONFIG$default_method, CONFIG$top_k)$chunk_id
+  }, logical(1))
   e3 <- do.call(rbind, lapply(seq(0.05, 0.50, by = 0.05), function(th) {
     answer <- e3_scores$best_cosine >= th
     data.frame(threshold = th,
-               answered_when_answerable   = mean(answer[is_ans]),
+               accepted_answerable         = mean(answer[is_ans]),
+               accepted_and_right_passage  = mean((answer & right_top3)[is_ans]),
                abstained_when_unanswerable = mean(!answer[!is_ans]),
-               balanced_accuracy = (mean(answer[is_ans]) + mean(!answer[!is_ans])) / 2)
+               balanced_accuracy = (mean(answer[is_ans]) + mean(!answer[!is_ans])) / 2,
+               end_to_end_success = mean(ifelse(is_ans, answer & right_top3, !answer)))
   }))
   fmt(e3)
   cat(sprintf("Configured threshold: %.2f\n", CONFIG$min_score))
@@ -1166,44 +1475,167 @@ if (CONFIG$run_experiments) {
       }))
     }))
     fmt(e7); save_csv(e7, "exp7_chunking_ablation.csv")
+    
+    # EXPERIMENT 7b (instructor feedback #6): preprocessing on the REAL PDF,
+    # so the stop-word and stemming choices are justified on our document,
+    # not only on the small benchmark.
+    cat("\n=== EXPERIMENT 7b: Preprocessing on your PDFs ===\n")
+    e7b <- do.call(rbind, lapply(list(c(TRUE, TRUE), c(TRUE, FALSE), c(FALSE, TRUE), c(FALSE, FALSE)),
+                                 function(opt) {
+                                   s <- CONFIG; s$remove_stopwords <- opt[1]; s$stem <- opt[2]
+                                   ix <- build_index(CHUNKS, settings = s)
+                                   do.call(rbind, lapply(c("tfidf", "bm25", "hybrid"), function(m) {
+                                     r <- evaluate_method(KI, ix, m, "page_key")
+                                     data.frame(stopwords_removed = opt[1], stemming = opt[2], method = m,
+                                                hit1 = mean(r$hit1), hit3 = mean(r$hit3), mrr = mean(r$rr))
+                                   }))
+                                 }))
+    fmt(e7b); save_csv(e7b, "exp7b_preprocessing_real_pdf.csv")
+    
+    # Automatic interpretation, written from the saved numbers so the report
+    # can quote it directly. Rule for choosing: the best MRR wins, but if a
+    # simpler or smaller option is within 0.02 MRR (inside the noise of
+    # 100 queries), we prefer it.
+    top_m <- e6_sum[e6_sum$method != "random", ][1, ]
+    kw    <- e6_sum[e6_sum$method == "keyword", ]
+    best7 <- e7[which.max(e7$mrr), ]
+    near7 <- e7[e7$mrr >= best7$mrr - 0.02, ]
+    cur7  <- e7[e7$config == "sentence 150w / 30 overlap" & e7$method == CONFIG$default_method, ]
+    chk7  <- e7[startsWith(e7$config, "checkpoint") & e7$method == CONFIG$default_method, ]
+    def7b <- e7b[e7b$stopwords_removed & e7b$stemming & e7b$method == CONFIG$default_method, ]
+    bst7b <- e7b[which.max(e7b$mrr), ]
+    interp <- c(
+      sprintf("Experiment 6: best method on the real PDF is %s (MRR %.3f, recall@3 %.2f, 95%% CI %.2f-%.2f); keyword baseline MRR %.3f; random MRR %.3f.",
+              top_m$method, top_m$mrr, top_m$hit3, top_m$hit3_lo, top_m$hit3_hi, kw$mrr,
+              e6_sum$mrr[e6_sum$method == "random"]),
+      sprintf("Experiment 6: significant vs keyword (MRR): %s.",
+              paste(sprintf("%s %+.3f [%s]", e6_sig$comparison, e6_sig$diff, ifelse(e6_sig$significant, "significant", "not significant")), collapse = "; ")),
+      sprintf("Experiment 7: best chunking is '%s' with %s (MRR %.3f). Our setting (150w/30, %s) scores MRR %.3f; the checkpoint's 1000-char slices score %.3f.",
+              best7$config, best7$method, best7$mrr, CONFIG$default_method, cur7$mrr, chk7$mrr),
+      sprintf("Experiment 7: configurations within 0.02 MRR of the best: %s.",
+              paste(unique(near7$config), collapse = "; ")),
+      sprintf("Experiment 7b: default preprocessing (stop words removed + stemming, %s) MRR %.3f; best combination is stopwords_removed=%s, stemming=%s with %s (MRR %.3f).",
+              CONFIG$default_method, def7b$mrr, bst7b$stopwords_removed, bst7b$stemming, bst7b$method, bst7b$mrr))
+    writeLines(interp, file.path(CONFIG$results_folder, "exp6_7_interpretation.txt"))
+    cat("\n"); cat(interp, sep = "\n")
   }
   
   # ========================================================================
-  # EXPERIMENT 8: Answer quality + base LLM vs RAG (only if Ollama runs)
-  # Retrieval and generation are evaluated separately (slide 31).
+  # EXPERIMENT 9: Held-out questions (instructor feedback #4)
+  # The FINAL configuration, frozen, on 24 questions never used for tuning.
+  # Shown next to the 40 tuning questions so the gap is visible.
   # ========================================================================
+  cat("\n=== EXPERIMENT 9: Final configuration on HELD-OUT questions ===\n")
+  o_tune <- end_to_end_outcomes(BENCH_QUERIES, BENCH_INDEX)
+  o_held <- end_to_end_outcomes(HELDOUT_QUERIES, BENCH_INDEX)
+  held_ans <- HELDOUT_QUERIES[HELDOUT_QUERIES$type != "unanswerable", ]
+  e9_ret <- do.call(rbind, lapply(METHODS, function(m) evaluate_method(held_ans, BENCH_INDEX, m)))
+  e9_ret_sum <- summarize_eval(e9_ret)
+  e9 <- rbind(outcome_summary(o_tune, "tuning set (40, used to choose settings)"),
+              outcome_summary(o_held, "held-out set (24, never used for tuning)"))
+  cat("Retrieval on held-out answerable questions:\n"); fmt(e9_ret_sum)
+  cat("\nEnd-to-end outcomes (hybrid, k = 3, threshold 0.20):\n"); fmt(e9)
+  save_csv(e9, "exp9_heldout_outcomes.csv"); save_csv(e9_ret_sum, "exp9_heldout_retrieval.csv")
+  save_csv(rbind(cbind(set = "tuning", o_tune), cbind(set = "heldout", o_held)),
+           "exp9_outcomes_per_question.csv")
+  
+  # ========================================================================
+  # EXPERIMENT 8: Answer quality, RAG vs. LLM-only (instructor feedback #1-3)
+  # On the 24 held-out questions, four ways of answering are scored for
+  #   factual correctness, appropriate abstention, citation accuracy and
+  #   groundedness:
+  #   extractive  - full system, no LLM (always runs)
+  #   llm_only    - the same model with NO documents ("closed book")
+  #   rag_no_gate - the LLM always sees the top 3 passages
+  #   full_system - threshold gate + RAG LLM (what ask_rag() does)
+  # ========================================================================
+  cat("\n=== EXPERIMENT 8: Generated answers on held-out questions ===\n")
+  HQ <- HELDOUT_QUERIES
+  if (!OLLAMA$llm) {
+    cat("Ollama is not running: only the extractive condition is scored. LLM generation is UNVERIFIED on this run.\n")
+  }
+  gen_rows <- list()
+  for (i in seq_len(nrow(HQ))) {
+    qn <- HQ$question[i]; ans_able <- HQ$type[i] != "unanswerable"
+    rel  <- strsplit(HQ$relevant[i], ";")[[1]]
+    hits <- retrieve(qn, BENCH_INDEX, CONFIG$default_method, CONFIG$top_k)
+    gate <- should_abstain(qn, BENCH_INDEX)
+    answers <- list(extractive = if (gate) NOT_FOUND else extractive_answer(qn, hits, BENCH_INDEX))
+    if (OLLAMA$llm) {
+      cat(sprintf("  [%d/%d] %s\n", i, nrow(HQ), qn))
+      answers$llm_only    <- tryCatch(base_llm_answer(qn), error = function(e) "ERROR")
+      answers$rag_no_gate <- tryCatch(llm_answer(qn, hits), error = function(e) "ERROR")
+      answers$full_system <- if (gate) NOT_FOUND else answers$rag_no_gate
+    }
+    for (cond in names(answers)) {
+      a  <- answers[[cond]]
+      cc <- if (cond == "llm_only") list(n_cited = NA, all_valid = NA, fabricated = NA, cites_correct = NA)
+      else check_citations(a, hits, rel)
+      gen_rows[[length(gen_rows) + 1]] <- data.frame(
+        question = qn, type = HQ$type[i], condition = cond,
+        abstained = is_abstention(a),
+        correct = is_correct(a, HQ$answer_key[i], ans_able),
+        appropriate_abstention = if (ans_able) !is_abstention(a) else is_abstention(a),
+        cites_correct = cc$cites_correct, citations_valid = cc$all_valid, fabricated_citation = cc$fabricated,
+        groundedness = if (cond == "llm_only") NA_real_ else groundedness(a, hits),
+        answer = gsub("\\s+", " ", a), stringsAsFactors = FALSE)
+    }
+  }
+  e8_all <- do.call(rbind, gen_rows)
+  e8_sum <- do.call(rbind, lapply(split(e8_all, e8_all$condition), function(d) {
+    a <- d$type != "unanswerable"
+    data.frame(condition = d$condition[1],
+               correct_all = mean(d$correct),
+               correct_answerable = mean(d$correct[a]),
+               abstained_unanswerable = mean(d$abstained[!a]),
+               appropriate_abstention = mean(d$appropriate_abstention),
+               cites_correct_passage = if (all(is.na(d$cites_correct))) NA else mean(d$cites_correct[a & !d$abstained], na.rm = TRUE),
+               fabricated_citations = if (all(is.na(d$fabricated_citation))) NA else mean(d$fabricated_citation[!d$abstained], na.rm = TRUE),
+               groundedness = if (all(is.na(d$groundedness))) NA else mean(d$groundedness, na.rm = TRUE))
+  }))
+  ord <- c("llm_only", "extractive", "rag_no_gate", "full_system")
+  e8_sum <- e8_sum[order(match(e8_sum$condition, ord)), ]
+  fmt(e8_sum)
+  save_csv(e8_all, "exp8_generation_per_question.csv"); save_csv(e8_sum, "exp8_generation_summary.csv")
   if (OLLAMA$llm) {
-    cat("\n=== EXPERIMENT 8: Generation quality with", CONFIG$llm_model, "===\n")
-    set.seed(CONFIG$seed)
-    gq <- rbind(answerable[sample(nrow(answerable), 10), ],
-                BENCH_QUERIES[BENCH_QUERIES$type == "unanswerable", ][1:5, ])
-    e8 <- do.call(rbind, lapply(seq_len(nrow(gq)), function(i) {
-      hits <- retrieve(gq$question[i], BENCH_INDEX, "hybrid", CONFIG$top_k)
-      ans  <- tryCatch(llm_answer(gq$question[i], hits), error = function(e) "ERROR")
-      cited <- regmatches(ans, gregexpr("[A-Z]+-[0-9]+(-OLD)?", ans))[[1]]
-      gated <- should_abstain(gq$question[i], BENCH_INDEX)
-      data.frame(question = gq$question[i], type = gq$type[i],
-                 llm_abstained = grepl("do not answer", ans, ignore.case = TRUE),
-                 gate_abstained = gated,
-                 cites_correct = gq$relevant[i] != "" && gq$relevant[i] %in% cited,
-                 cites_unretrieved = any(!cited %in% hits$chunk_id),
-                 answer = gsub("\\s+", " ", ans), stringsAsFactors = FALSE)
-    }))
-    a <- e8$type != "unanswerable"
-    cat(sprintf("Answerable: cited the correct source %.0f%% | wrongly abstained %.0f%%\n",
-                100 * mean(e8$cites_correct[a]), 100 * mean(e8$llm_abstained[a])))
-    cat(sprintf("Unanswerable: LLM abstained %.0f%% | threshold gate abstained %.0f%%\n",
-                100 * mean(e8$llm_abstained[!a]), 100 * mean(e8$gate_abstained[!a])))
-    cat(sprintf("Answers citing an id that was never retrieved: %.0f%%\n",
-                100 * mean(e8$cites_unretrieved)))
-    save_csv(e8, "exp8_generation_eval.csv")
-    
+    # Does retrieved context actually improve answers? Paired comparison on
+    # the same 24 questions (bootstrap CI on the difference in correctness).
+    pd <- function(a, b) {
+      x <- as.numeric(e8_all$correct[e8_all$condition == a]) - as.numeric(e8_all$correct[e8_all$condition == b])
+      ci <- boot_ci(x)
+      data.frame(comparison = paste(a, "-", b), diff_correct = mean(x), lo = ci[1], hi = ci[2],
+                 significant = ci[1] > 0 | ci[2] < 0)
+    }
+    e8_sig <- rbind(pd("full_system", "llm_only"), pd("rag_no_gate", "llm_only"), pd("full_system", "extractive"))
+    cat("\nRAG vs LLM-only (paired bootstrap on correctness):\n"); fmt(e8_sig)
+    save_csv(e8_sig, "exp8_rag_vs_llm_only.csv")
+  }
+  
+  # ========================================================================
+  # EXPERIMENT 10: Failure cases (instructor feedback #7)
+  # Every wrong final answer on the held-out set is traced to its source:
+  # the similarity threshold, retrieval, or generation.
+  # ========================================================================
+  cat("\n=== EXPERIMENT 10: Where do the errors come from? ===\n")
+  final_cond <- if (OLLAMA$llm) "full_system" else "extractive"
+  fin <- e8_all[e8_all$condition == final_cond, ]
+  fin$outcome <- o_held$outcome[match(fin$question, o_held$question)]
+  fin$best_cosine <- o_held$best_cosine[match(fin$question, o_held$question)]
+  fin$source_of_error <- mapply(classify_failure, fin$outcome, fin$correct,
+                                ifelse(is.na(fin$fabricated_citation), FALSE, fin$fabricated_citation))
+  e10_counts <- as.data.frame(table(source_of_error = fin$source_of_error), stringsAsFactors = FALSE)
+  e10_counts$answer_mode <- final_cond
+  fmt(e10_counts)
+  e10_cases <- fin[!startsWith(fin$source_of_error, "ok"),
+                   c("question", "type", "outcome", "best_cosine", "source_of_error", "answer")]
+  cat("\nFailure cases:\n"); print(e10_cases[, 1:5], row.names = FALSE)
+  save_csv(e10_counts, "exp10_failure_sources.csv"); save_csv(e10_cases, "exp10_failure_cases.csv")
+  
+  if (OLLAMA$llm) {
     q <- "Can I drink beer in my room if I am 22?"
     cat("\n--- Closed book (base LLM, no documents) ---\n", base_llm_answer(q), "\n")
     cat("\n--- Open book (RAG) ---\n")
     ask_rag(q, BENCH_INDEX)
-  } else {
-    cat("\n(Experiment 8 skipped: start Ollama and pull", CONFIG$llm_model, "to evaluate answers.)\n")
   }
   
   # ========================================================================
@@ -1246,6 +1678,44 @@ if (CONFIG$run_experiments) {
             xlab = "MRR (BM25, page-level)", main = "Chunking strategy on your PDFs")
     dev.off()
   }
+  
+  # ========================================================================
+  # RESULTS SUMMARY (instructor feedback #9)
+  # Rebuilt by READING BACK the saved CSVs, so every number we report in
+  # the paper and slides can be traced to a file in results/.
+  # ========================================================================
+  save_csv(E2E, "e2e_tests.csv")
+  md_table <- function(df) {
+    df[] <- lapply(df, function(x) if (is.numeric(x)) format(round(x, 3), nsmall = 0) else as.character(x))
+    c(paste("|", paste(names(df), collapse = " | "), "|"),
+      paste("|", paste(rep("---", ncol(df)), collapse = " | "), "|"),
+      apply(df, 1, function(r) paste("|", paste(r, collapse = " | "), "|")))
+  }
+  rd <- function(f) { p <- file.path(CONFIG$results_folder, f); if (file.exists(p)) read.csv(p, check.names = FALSE) else NULL }
+  sec <- function(title, f) { d <- rd(f); if (is.null(d)) c(paste("##", title), "", "_Not run (needs the real PDF or Ollama)._", "") else c(paste("##", title), "", paste0("Source: `results/", f, "`"), "", md_table(d), "") }
+  summary_md <- c(
+    "# Results summary (generated from the CSVs in results/)", "",
+    paste("Run date:", format(Sys.time(), "%Y-%m-%d %H:%M")),
+    paste("LLM generation:", if (OLLAMA$llm) paste("VERIFIED on this run with", CONFIG$llm_model) else "UNVERIFIED on this run (Ollama not running)"),
+    paste("Dense embeddings:", DENSE_STATUS),
+    paste("Real PDF:", if (is.null(PAGES)) "not found in Documents/ (Experiments 6-7 not run)" else paste(length(unique(PAGES$document)), "file(s),", nrow(PAGES), "pages")), "",
+    sec("End-to-end tests", "e2e_tests.csv"),
+    sec("Experiment 1: retrieval methods (tuning set)", "exp1_benchmark_summary.csv"),
+    sec("Experiment 3: threshold sweep", "exp3_threshold_sweep.csv"),
+    sec("Experiment 4: filtering", "exp4_filtering.csv"),
+    sec("Experiment 5: preprocessing (benchmark)", "exp5_preprocessing_ablation.csv"),
+    sec("Experiment 6: known-item retrieval on the real PDF", "exp6_knownitem_summary.csv"),
+    sec("Experiment 7: chunking on the real PDF", "exp7_chunking_ablation.csv"),
+    sec("Experiment 7b: preprocessing on the real PDF", "exp7b_preprocessing_real_pdf.csv"),
+    sec("Experiment 8: generated answers (held-out)", "exp8_generation_summary.csv"),
+    sec("Experiment 8: RAG vs LLM-only", "exp8_rag_vs_llm_only.csv"),
+    sec("Experiment 9: held-out end-to-end outcomes", "exp9_heldout_outcomes.csv"),
+    sec("Experiment 10: sources of error (held-out)", "exp10_failure_sources.csv"))
+  if (file.exists(file.path(CONFIG$results_folder, "exp6_7_interpretation.txt")))
+    summary_md <- c(summary_md, "## Interpretation of Experiments 6-7", "",
+                    paste("-", readLines(file.path(CONFIG$results_folder, "exp6_7_interpretation.txt"))), "")
+  writeLines(summary_md, file.path(CONFIG$results_folder, "RESULTS_SUMMARY.md"))
+  cat("\nWrote results/RESULTS_SUMMARY.md (every table is read back from the saved CSVs).\n")
   
   # Record the exact environment so results can be reproduced.
   writeLines(c(capture.output(sessionInfo()), "", "CONFIG:", capture.output(str(CONFIG))),

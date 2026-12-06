@@ -1,0 +1,5 @@
+"source_of_error","Freq","answer_mode"
+"generation",1,"extractive"
+"ok",16,"extractive"
+"retrieval",1,"extractive"
+"threshold",6,"extractive"

@@ -1,0 +1,5 @@
+Experiment 6: best method on the real PDF is bm25 (MRR 0.977, recall@3 1.00, 95% CI 1.00-1.00); keyword baseline MRR 0.953; random MRR 0.076.
+Experiment 6: significant vs keyword (MRR): tfidf - keyword -0.030 [not significant]; bm25 - keyword +0.023 [significant]; hybrid - keyword -0.008 [not significant].
+Experiment 7: best chunking is 'sentence 50w / 0 overlap' with bm25 (MRR 0.978). Our setting (150w/30, hybrid) scores MRR 0.945; the checkpoint's 1000-char slices score 0.940.
+Experiment 7: configurations within 0.02 MRR of the best: checkpoint: 1000 chars, no overlap; sentence 50w / 0 overlap; sentence 100w / 20 overlap; sentence 150w / 30 overlap.
+Experiment 7b: default preprocessing (stop words removed + stemming, hybrid) MRR 0.945; best combination is stopwords_removed=FALSE, stemming=FALSE with bm25 (MRR 0.985).

@@ -1,0 +1,7 @@
+"test","status"
+"E1 generation: answer comes from the generator (mode = llm) and contains the key fact","PASS"
+"E2 citations: real citation validated; fabricated id [MADE-UP-99] flagged","PASS"
+"E3 abstention: unanswerable question -> 'not found', generator never called","PASS"
+"E4 filtering: public sees no obsolete/staff chunks; staff role can see STAFF-15","PASS"
+"E5 fallback: LLM error -> extractive answer with a valid citation (mode = fallback)","PASS"
+"E6 live Ollama","SKIPPED"

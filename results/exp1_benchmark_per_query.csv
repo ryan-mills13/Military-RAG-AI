@@ -1,193 +1,193 @@
 "question","type","method","rank","hit1","hit3","hit5","rr","ms_per_query"
-"How often do cadets complete physical training?","keyword","random",14,FALSE,FALSE,FALSE,0.0714285714285714,0.218750000001933
-"What events are in the physical fitness assessment?","keyword","random",2,FALSE,TRUE,TRUE,0.5,0.218750000001933
-"What are the uniform standards for boots and name tapes?","keyword","random",2,FALSE,TRUE,TRUE,0.5,0.218750000001933
-"What are the hair grooming standards?","keyword","random",14,FALSE,FALSE,FALSE,0.0714285714285714,0.218750000001933
-"When are dormitory rooms inspected?","keyword","random",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218750000001933
-"Who initiates the salute?","keyword","random",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218750000001933
-"When do accountability formations occur?","keyword","random",5,FALSE,FALSE,TRUE,0.2,0.218750000001933
-"When do weekend passes end?","keyword","random",10,FALSE,FALSE,FALSE,0.1,0.218750000001933
-"Can cadets under twenty-one consume alcohol?","keyword","random",10,FALSE,FALSE,FALSE,0.1,0.218750000001933
-"What does the honor code say?","keyword","random",8,FALSE,FALSE,FALSE,0.125,0.218750000001933
-"What are the responsibilities of cadet leaders?","keyword","random",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218750000001933
-"What protection is required on the flight line?","keyword","random",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218750000001933
-"How often do aircraft receive periodic inspections?","keyword","random",6,FALSE,FALSE,FALSE,0.166666666666667,0.218750000001933
-"What happens on academic probation?","keyword","random",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218750000001933
-"What happens if a cadet fails the fitness assessment?","keyword","random",8,FALSE,FALSE,FALSE,0.125,0.218750000001933
-"How are honor violations reported?","keyword","random",9,FALSE,FALSE,FALSE,0.111111111111111,0.218750000001933
-"What time do the daily exercise sessions start?","paraphrase","random",2,FALSE,TRUE,TRUE,0.5,0.218750000001933
-"How do I make up a missed workout?","paraphrase","random",9,FALSE,FALSE,FALSE,0.111111111111111,0.218750000001933
-"Is a beard allowed?","paraphrase","random",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218750000001933
-"How should my nails look?","paraphrase","random",6,FALSE,FALSE,FALSE,0.166666666666667,0.218750000001933
-"Do I wear my hat inside buildings?","paraphrase","random",8,FALSE,FALSE,FALSE,0.125,0.218750000001933
-"What does my bed need to look like for the weekend check?","paraphrase","random",14,FALSE,FALSE,FALSE,0.0714285714285714,0.218750000001933
-"Do I salute an officer inside a building?","paraphrase","random",7,FALSE,FALSE,FALSE,0.142857142857143,0.218750000001933
-"Who counts heads before dinner?","paraphrase","random",12,FALSE,FALSE,FALSE,0.0833333333333333,0.218750000001933
-"Can I drink beer in my room if I am 22?","paraphrase","random",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218750000001933
-"What should I do if I see a classmate cheating on a test?","paraphrase","random",9,FALSE,FALSE,FALSE,0.111111111111111,0.218750000001933
-"What are the duties of someone in charge of other students?","paraphrase","random",12,FALSE,FALSE,FALSE,0.0833333333333333,0.218750000001933
-"Do I need earplugs near the jets?","paraphrase","random",4,FALSE,FALSE,TRUE,0.25,0.218750000001933
-"How frequently are planes checked by mechanics?","paraphrase","random",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218750000001933
-"What happens if my GPA drops too low?","paraphrase","random",4,FALSE,FALSE,TRUE,0.25,0.218750000001933
-"How long do I have to retake a failed run test?","paraphrase","random",7,FALSE,FALSE,FALSE,0.142857142857143,0.218750000001933
-"Who do I tell when I leave campus for the weekend?","paraphrase","random",3,FALSE,TRUE,TRUE,0.333333333333333,0.218750000001933
-"How often do cadets complete physical training?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What events are in the physical fitness assessment?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What are the uniform standards for boots and name tapes?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What are the hair grooming standards?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"When are dormitory rooms inspected?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"Who initiates the salute?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"When do accountability formations occur?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"When do weekend passes end?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"Can cadets under twenty-one consume alcohol?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What does the honor code say?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What are the responsibilities of cadet leaders?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What protection is required on the flight line?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"How often do aircraft receive periodic inspections?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What happens on academic probation?","keyword","keyword",2,FALSE,TRUE,TRUE,0.5,0.343749999998977
-"What happens if a cadet fails the fitness assessment?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"How are honor violations reported?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What time do the daily exercise sessions start?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"How do I make up a missed workout?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"Is a beard allowed?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.343749999998977
-"How should my nails look?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.343749999998977
-"Do I wear my hat inside buildings?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What does my bed need to look like for the weekend check?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"Do I salute an officer inside a building?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"Who counts heads before dinner?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"Can I drink beer in my room if I am 22?","paraphrase","keyword",2,FALSE,TRUE,TRUE,0.5,0.343749999998977
-"What should I do if I see a classmate cheating on a test?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"What are the duties of someone in charge of other students?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.343749999998977
-"Do I need earplugs near the jets?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.343749999998977
-"How frequently are planes checked by mechanics?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.343749999998977
-"What happens if my GPA drops too low?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.343749999998977
-"How long do I have to retake a failed run test?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"Who do I tell when I leave campus for the weekend?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.343749999998977
-"How often do cadets complete physical training?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What events are in the physical fitness assessment?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What are the uniform standards for boots and name tapes?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What are the hair grooming standards?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"When are dormitory rooms inspected?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"Who initiates the salute?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"When do accountability formations occur?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"When do weekend passes end?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"Can cadets under twenty-one consume alcohol?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What does the honor code say?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What are the responsibilities of cadet leaders?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What protection is required on the flight line?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"How often do aircraft receive periodic inspections?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What happens on academic probation?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What happens if a cadet fails the fitness assessment?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"How are honor violations reported?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What time do the daily exercise sessions start?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"How do I make up a missed workout?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"Is a beard allowed?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.218749999994827
-"How should my nails look?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.218749999994827
-"Do I wear my hat inside buildings?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What does my bed need to look like for the weekend check?","paraphrase","tfidf",2,FALSE,TRUE,TRUE,0.5,0.218749999994827
-"Do I salute an officer inside a building?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"Who counts heads before dinner?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"Can I drink beer in my room if I am 22?","paraphrase","tfidf",2,FALSE,TRUE,TRUE,0.5,0.218749999994827
-"What should I do if I see a classmate cheating on a test?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"What are the duties of someone in charge of other students?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.218749999994827
-"Do I need earplugs near the jets?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.218749999994827
-"How frequently are planes checked by mechanics?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.218749999994827
-"What happens if my GPA drops too low?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.218749999994827
-"How long do I have to retake a failed run test?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"Who do I tell when I leave campus for the weekend?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.218749999994827
-"How often do cadets complete physical training?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What events are in the physical fitness assessment?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What are the uniform standards for boots and name tapes?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What are the hair grooming standards?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"When are dormitory rooms inspected?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"Who initiates the salute?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"When do accountability formations occur?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"When do weekend passes end?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"Can cadets under twenty-one consume alcohol?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What does the honor code say?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What are the responsibilities of cadet leaders?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What protection is required on the flight line?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"How often do aircraft receive periodic inspections?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What happens on academic probation?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What happens if a cadet fails the fitness assessment?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"How are honor violations reported?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What time do the daily exercise sessions start?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"How do I make up a missed workout?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"Is a beard allowed?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000001933
-"How should my nails look?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000001933
-"Do I wear my hat inside buildings?","paraphrase","bm25",2,FALSE,TRUE,TRUE,0.5,0.218750000001933
-"What does my bed need to look like for the weekend check?","paraphrase","bm25",2,FALSE,TRUE,TRUE,0.5,0.218750000001933
-"Do I salute an officer inside a building?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"Who counts heads before dinner?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"Can I drink beer in my room if I am 22?","paraphrase","bm25",2,FALSE,TRUE,TRUE,0.5,0.218750000001933
-"What should I do if I see a classmate cheating on a test?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"What are the duties of someone in charge of other students?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000001933
-"Do I need earplugs near the jets?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000001933
-"How frequently are planes checked by mechanics?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000001933
-"What happens if my GPA drops too low?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000001933
-"How long do I have to retake a failed run test?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"Who do I tell when I leave campus for the weekend?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000001933
-"How often do cadets complete physical training?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What events are in the physical fitness assessment?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What are the uniform standards for boots and name tapes?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What are the hair grooming standards?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"When are dormitory rooms inspected?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"Who initiates the salute?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"When do accountability formations occur?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"When do weekend passes end?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"Can cadets under twenty-one consume alcohol?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What does the honor code say?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What are the responsibilities of cadet leaders?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What protection is required on the flight line?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"How often do aircraft receive periodic inspections?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What happens on academic probation?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What happens if a cadet fails the fitness assessment?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"How are honor violations reported?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What time do the daily exercise sessions start?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"How do I make up a missed workout?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"Is a beard allowed?","paraphrase","lsa",4,FALSE,FALSE,TRUE,0.25,0.468750000003126
-"How should my nails look?","paraphrase","lsa",4,FALSE,FALSE,TRUE,0.25,0.468750000003126
-"Do I wear my hat inside buildings?","paraphrase","lsa",2,FALSE,TRUE,TRUE,0.5,0.468750000003126
-"What does my bed need to look like for the weekend check?","paraphrase","lsa",4,FALSE,FALSE,TRUE,0.25,0.468750000003126
-"Do I salute an officer inside a building?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"Who counts heads before dinner?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"Can I drink beer in my room if I am 22?","paraphrase","lsa",2,FALSE,TRUE,TRUE,0.5,0.468750000003126
-"What should I do if I see a classmate cheating on a test?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"What are the duties of someone in charge of other students?","paraphrase","lsa",11,FALSE,FALSE,FALSE,0.0909090909090909,0.468750000003126
-"Do I need earplugs near the jets?","paraphrase","lsa",12,FALSE,FALSE,FALSE,0.0833333333333333,0.468750000003126
-"How frequently are planes checked by mechanics?","paraphrase","lsa",13,FALSE,FALSE,FALSE,0.0769230769230769,0.468750000003126
-"What happens if my GPA drops too low?","paraphrase","lsa",14,FALSE,FALSE,FALSE,0.0714285714285714,0.468750000003126
-"How long do I have to retake a failed run test?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"Who do I tell when I leave campus for the weekend?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.468750000003126
-"How often do cadets complete physical training?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What events are in the physical fitness assessment?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What are the uniform standards for boots and name tapes?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What are the hair grooming standards?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"When are dormitory rooms inspected?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"Who initiates the salute?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"When do accountability formations occur?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"When do weekend passes end?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"Can cadets under twenty-one consume alcohol?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What does the honor code say?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What are the responsibilities of cadet leaders?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What protection is required on the flight line?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"How often do aircraft receive periodic inspections?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What happens on academic probation?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What happens if a cadet fails the fitness assessment?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"How are honor violations reported?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What time do the daily exercise sessions start?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"How do I make up a missed workout?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"Is a beard allowed?","paraphrase","hybrid",4,FALSE,FALSE,TRUE,0.25,0.593750000000171
-"How should my nails look?","paraphrase","hybrid",4,FALSE,FALSE,TRUE,0.25,0.593750000000171
-"Do I wear my hat inside buildings?","paraphrase","hybrid",2,FALSE,TRUE,TRUE,0.5,0.593750000000171
-"What does my bed need to look like for the weekend check?","paraphrase","hybrid",2,FALSE,TRUE,TRUE,0.5,0.593750000000171
-"Do I salute an officer inside a building?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"Who counts heads before dinner?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"Can I drink beer in my room if I am 22?","paraphrase","hybrid",2,FALSE,TRUE,TRUE,0.5,0.593750000000171
-"What should I do if I see a classmate cheating on a test?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"What are the duties of someone in charge of other students?","paraphrase","hybrid",11,FALSE,FALSE,FALSE,0.0909090909090909,0.593750000000171
-"Do I need earplugs near the jets?","paraphrase","hybrid",12,FALSE,FALSE,FALSE,0.0833333333333333,0.593750000000171
-"How frequently are planes checked by mechanics?","paraphrase","hybrid",13,FALSE,FALSE,FALSE,0.0769230769230769,0.593750000000171
-"What happens if my GPA drops too low?","paraphrase","hybrid",14,FALSE,FALSE,FALSE,0.0714285714285714,0.593750000000171
-"How long do I have to retake a failed run test?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
-"Who do I tell when I leave campus for the weekend?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.593750000000171
+"How often do cadets complete physical training?","keyword","random",14,FALSE,FALSE,FALSE,0.0714285714285714,0.218749999999712
+"What events are in the physical fitness assessment?","keyword","random",2,FALSE,TRUE,TRUE,0.5,0.218749999999712
+"What are the uniform standards for boots and name tapes?","keyword","random",2,FALSE,TRUE,TRUE,0.5,0.218749999999712
+"What are the hair grooming standards?","keyword","random",14,FALSE,FALSE,FALSE,0.0714285714285714,0.218749999999712
+"When are dormitory rooms inspected?","keyword","random",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218749999999712
+"Who initiates the salute?","keyword","random",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218749999999712
+"When do accountability formations occur?","keyword","random",5,FALSE,FALSE,TRUE,0.2,0.218749999999712
+"When do weekend passes end?","keyword","random",10,FALSE,FALSE,FALSE,0.1,0.218749999999712
+"Can cadets under twenty-one consume alcohol?","keyword","random",10,FALSE,FALSE,FALSE,0.1,0.218749999999712
+"What does the honor code say?","keyword","random",8,FALSE,FALSE,FALSE,0.125,0.218749999999712
+"What are the responsibilities of cadet leaders?","keyword","random",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218749999999712
+"What protection is required on the flight line?","keyword","random",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218749999999712
+"How often do aircraft receive periodic inspections?","keyword","random",6,FALSE,FALSE,FALSE,0.166666666666667,0.218749999999712
+"What happens on academic probation?","keyword","random",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218749999999712
+"What happens if a cadet fails the fitness assessment?","keyword","random",8,FALSE,FALSE,FALSE,0.125,0.218749999999712
+"How are honor violations reported?","keyword","random",9,FALSE,FALSE,FALSE,0.111111111111111,0.218749999999712
+"What time do the daily exercise sessions start?","paraphrase","random",2,FALSE,TRUE,TRUE,0.5,0.218749999999712
+"How do I make up a missed workout?","paraphrase","random",9,FALSE,FALSE,FALSE,0.111111111111111,0.218749999999712
+"Is a beard allowed?","paraphrase","random",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218749999999712
+"How should my nails look?","paraphrase","random",6,FALSE,FALSE,FALSE,0.166666666666667,0.218749999999712
+"Do I wear my hat inside buildings?","paraphrase","random",8,FALSE,FALSE,FALSE,0.125,0.218749999999712
+"What does my bed need to look like for the weekend check?","paraphrase","random",14,FALSE,FALSE,FALSE,0.0714285714285714,0.218749999999712
+"Do I salute an officer inside a building?","paraphrase","random",7,FALSE,FALSE,FALSE,0.142857142857143,0.218749999999712
+"Who counts heads before dinner?","paraphrase","random",12,FALSE,FALSE,FALSE,0.0833333333333333,0.218749999999712
+"Can I drink beer in my room if I am 22?","paraphrase","random",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218749999999712
+"What should I do if I see a classmate cheating on a test?","paraphrase","random",9,FALSE,FALSE,FALSE,0.111111111111111,0.218749999999712
+"What are the duties of someone in charge of other students?","paraphrase","random",12,FALSE,FALSE,FALSE,0.0833333333333333,0.218749999999712
+"Do I need earplugs near the jets?","paraphrase","random",4,FALSE,FALSE,TRUE,0.25,0.218749999999712
+"How frequently are planes checked by mechanics?","paraphrase","random",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218749999999712
+"What happens if my GPA drops too low?","paraphrase","random",4,FALSE,FALSE,TRUE,0.25,0.218749999999712
+"How long do I have to retake a failed run test?","paraphrase","random",7,FALSE,FALSE,FALSE,0.142857142857143,0.218749999999712
+"Who do I tell when I leave campus for the weekend?","paraphrase","random",3,FALSE,TRUE,TRUE,0.333333333333333,0.218749999999712
+"How often do cadets complete physical training?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What events are in the physical fitness assessment?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What are the uniform standards for boots and name tapes?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What are the hair grooming standards?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"When are dormitory rooms inspected?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"Who initiates the salute?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"When do accountability formations occur?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"When do weekend passes end?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"Can cadets under twenty-one consume alcohol?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What does the honor code say?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What are the responsibilities of cadet leaders?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What protection is required on the flight line?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"How often do aircraft receive periodic inspections?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What happens on academic probation?","keyword","keyword",2,FALSE,TRUE,TRUE,0.5,0.375000000000014
+"What happens if a cadet fails the fitness assessment?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"How are honor violations reported?","keyword","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What time do the daily exercise sessions start?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"How do I make up a missed workout?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"Is a beard allowed?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.375000000000014
+"How should my nails look?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.375000000000014
+"Do I wear my hat inside buildings?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What does my bed need to look like for the weekend check?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"Do I salute an officer inside a building?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"Who counts heads before dinner?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"Can I drink beer in my room if I am 22?","paraphrase","keyword",2,FALSE,TRUE,TRUE,0.5,0.375000000000014
+"What should I do if I see a classmate cheating on a test?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"What are the duties of someone in charge of other students?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.375000000000014
+"Do I need earplugs near the jets?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.375000000000014
+"How frequently are planes checked by mechanics?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.375000000000014
+"What happens if my GPA drops too low?","paraphrase","keyword",NA,FALSE,FALSE,FALSE,0,0.375000000000014
+"How long do I have to retake a failed run test?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"Who do I tell when I leave campus for the weekend?","paraphrase","keyword",1,TRUE,TRUE,TRUE,1,0.375000000000014
+"How often do cadets complete physical training?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What events are in the physical fitness assessment?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What are the uniform standards for boots and name tapes?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What are the hair grooming standards?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"When are dormitory rooms inspected?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"Who initiates the salute?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"When do accountability formations occur?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"When do weekend passes end?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"Can cadets under twenty-one consume alcohol?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What does the honor code say?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What are the responsibilities of cadet leaders?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What protection is required on the flight line?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"How often do aircraft receive periodic inspections?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What happens on academic probation?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What happens if a cadet fails the fitness assessment?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"How are honor violations reported?","keyword","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What time do the daily exercise sessions start?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"How do I make up a missed workout?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"Is a beard allowed?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.187500000000007
+"How should my nails look?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.187500000000007
+"Do I wear my hat inside buildings?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What does my bed need to look like for the weekend check?","paraphrase","tfidf",2,FALSE,TRUE,TRUE,0.5,0.187500000000007
+"Do I salute an officer inside a building?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"Who counts heads before dinner?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"Can I drink beer in my room if I am 22?","paraphrase","tfidf",2,FALSE,TRUE,TRUE,0.5,0.187500000000007
+"What should I do if I see a classmate cheating on a test?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"What are the duties of someone in charge of other students?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.187500000000007
+"Do I need earplugs near the jets?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.187500000000007
+"How frequently are planes checked by mechanics?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.187500000000007
+"What happens if my GPA drops too low?","paraphrase","tfidf",NA,FALSE,FALSE,FALSE,0,0.187500000000007
+"How long do I have to retake a failed run test?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"Who do I tell when I leave campus for the weekend?","paraphrase","tfidf",1,TRUE,TRUE,TRUE,1,0.187500000000007
+"How often do cadets complete physical training?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What events are in the physical fitness assessment?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What are the uniform standards for boots and name tapes?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What are the hair grooming standards?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"When are dormitory rooms inspected?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"Who initiates the salute?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"When do accountability formations occur?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"When do weekend passes end?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"Can cadets under twenty-one consume alcohol?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What does the honor code say?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What are the responsibilities of cadet leaders?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What protection is required on the flight line?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"How often do aircraft receive periodic inspections?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What happens on academic probation?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What happens if a cadet fails the fitness assessment?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"How are honor violations reported?","keyword","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What time do the daily exercise sessions start?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"How do I make up a missed workout?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"Is a beard allowed?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000000156
+"How should my nails look?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000000156
+"Do I wear my hat inside buildings?","paraphrase","bm25",2,FALSE,TRUE,TRUE,0.5,0.218750000000156
+"What does my bed need to look like for the weekend check?","paraphrase","bm25",2,FALSE,TRUE,TRUE,0.5,0.218750000000156
+"Do I salute an officer inside a building?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"Who counts heads before dinner?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"Can I drink beer in my room if I am 22?","paraphrase","bm25",2,FALSE,TRUE,TRUE,0.5,0.218750000000156
+"What should I do if I see a classmate cheating on a test?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"What are the duties of someone in charge of other students?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000000156
+"Do I need earplugs near the jets?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000000156
+"How frequently are planes checked by mechanics?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000000156
+"What happens if my GPA drops too low?","paraphrase","bm25",NA,FALSE,FALSE,FALSE,0,0.218750000000156
+"How long do I have to retake a failed run test?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"Who do I tell when I leave campus for the weekend?","paraphrase","bm25",1,TRUE,TRUE,TRUE,1,0.218750000000156
+"How often do cadets complete physical training?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What events are in the physical fitness assessment?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What are the uniform standards for boots and name tapes?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What are the hair grooming standards?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"When are dormitory rooms inspected?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"Who initiates the salute?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"When do accountability formations occur?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"When do weekend passes end?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"Can cadets under twenty-one consume alcohol?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What does the honor code say?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What are the responsibilities of cadet leaders?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What protection is required on the flight line?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"How often do aircraft receive periodic inspections?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What happens on academic probation?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What happens if a cadet fails the fitness assessment?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"How are honor violations reported?","keyword","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What time do the daily exercise sessions start?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"How do I make up a missed workout?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"Is a beard allowed?","paraphrase","lsa",4,FALSE,FALSE,TRUE,0.25,0.218749999999712
+"How should my nails look?","paraphrase","lsa",4,FALSE,FALSE,TRUE,0.25,0.218749999999712
+"Do I wear my hat inside buildings?","paraphrase","lsa",2,FALSE,TRUE,TRUE,0.5,0.218749999999712
+"What does my bed need to look like for the weekend check?","paraphrase","lsa",4,FALSE,FALSE,TRUE,0.25,0.218749999999712
+"Do I salute an officer inside a building?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"Who counts heads before dinner?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"Can I drink beer in my room if I am 22?","paraphrase","lsa",2,FALSE,TRUE,TRUE,0.5,0.218749999999712
+"What should I do if I see a classmate cheating on a test?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"What are the duties of someone in charge of other students?","paraphrase","lsa",11,FALSE,FALSE,FALSE,0.0909090909090909,0.218749999999712
+"Do I need earplugs near the jets?","paraphrase","lsa",12,FALSE,FALSE,FALSE,0.0833333333333333,0.218749999999712
+"How frequently are planes checked by mechanics?","paraphrase","lsa",13,FALSE,FALSE,FALSE,0.0769230769230769,0.218749999999712
+"What happens if my GPA drops too low?","paraphrase","lsa",14,FALSE,FALSE,FALSE,0.0714285714285714,0.218749999999712
+"How long do I have to retake a failed run test?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"Who do I tell when I leave campus for the weekend?","paraphrase","lsa",1,TRUE,TRUE,TRUE,1,0.218749999999712
+"How often do cadets complete physical training?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What events are in the physical fitness assessment?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What are the uniform standards for boots and name tapes?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What are the hair grooming standards?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"When are dormitory rooms inspected?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"Who initiates the salute?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"When do accountability formations occur?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"When do weekend passes end?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"Can cadets under twenty-one consume alcohol?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What does the honor code say?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What are the responsibilities of cadet leaders?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What protection is required on the flight line?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"How often do aircraft receive periodic inspections?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What happens on academic probation?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What happens if a cadet fails the fitness assessment?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"How are honor violations reported?","keyword","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What time do the daily exercise sessions start?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"How do I make up a missed workout?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"Is a beard allowed?","paraphrase","hybrid",4,FALSE,FALSE,TRUE,0.25,0.468750000000018
+"How should my nails look?","paraphrase","hybrid",4,FALSE,FALSE,TRUE,0.25,0.468750000000018
+"Do I wear my hat inside buildings?","paraphrase","hybrid",2,FALSE,TRUE,TRUE,0.5,0.468750000000018
+"What does my bed need to look like for the weekend check?","paraphrase","hybrid",2,FALSE,TRUE,TRUE,0.5,0.468750000000018
+"Do I salute an officer inside a building?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"Who counts heads before dinner?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"Can I drink beer in my room if I am 22?","paraphrase","hybrid",2,FALSE,TRUE,TRUE,0.5,0.468750000000018
+"What should I do if I see a classmate cheating on a test?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"What are the duties of someone in charge of other students?","paraphrase","hybrid",11,FALSE,FALSE,FALSE,0.0909090909090909,0.468750000000018
+"Do I need earplugs near the jets?","paraphrase","hybrid",12,FALSE,FALSE,FALSE,0.0833333333333333,0.468750000000018
+"How frequently are planes checked by mechanics?","paraphrase","hybrid",13,FALSE,FALSE,FALSE,0.0769230769230769,0.468750000000018
+"What happens if my GPA drops too low?","paraphrase","hybrid",14,FALSE,FALSE,FALSE,0.0714285714285714,0.468750000000018
+"How long do I have to retake a failed run test?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018
+"Who do I tell when I leave campus for the weekend?","paraphrase","hybrid",1,TRUE,TRUE,TRUE,1,0.468750000000018

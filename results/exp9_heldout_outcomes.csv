@@ -1,0 +1,3 @@
+"question_set","n","correct_retrieval","retrieval_miss","false_abstain","correct_abstain","false_accept","end_to_end_success"
+"tuning set (40, used to choose settings)",40,25,0,7,6,2,0.775
+"held-out set (24, never used for tuning)",24,13,1,2,4,4,0.708
